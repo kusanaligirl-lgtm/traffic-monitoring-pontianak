@@ -3,12 +3,6 @@ FROM python:3.12-slim
 # Set working directory di dalam container
 WORKDIR /app
 
-# Install dependensi sistem yang dibutuhkan OpenCV dan YOLOv8
-RUN apt-get update && apt-get install -y \
-    libgl1-mesa-glx \
-    libglib2.0-0 \
-    && rm -rf /var/lib/apt/lists/*
-
 # Copy file requirements terlebih dahulu untuk caching
 COPY requirements.txt .
 
