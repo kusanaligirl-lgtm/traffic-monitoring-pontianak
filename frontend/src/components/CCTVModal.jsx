@@ -34,7 +34,7 @@ const CCTVModal = ({ cctv, onClose }) => {
           {/* 1. Video Player - Real YOLOv8 MJPEG Stream */}
           <img 
             className="w-full h-full object-contain z-0 pointer-events-auto"
-            src={`http://localhost:8000/api/v1/traffic/stream/${cctv.id}`}
+            src={`http://${window.location.hostname}:8000/api/v1/traffic/stream/${cctv.id}`}
             alt={`CCTV Live ${cctv.name}`}
             onError={(e) => {
               e.target.onerror = null;

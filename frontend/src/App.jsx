@@ -12,7 +12,8 @@ function App() {
   useEffect(() => {
     const fetchStatus = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/v1/traffic/status');
+        const host = window.location.hostname;
+        const response = await axios.get(`http://${host}:8000/api/v1/traffic/status`);
         setIntersections(response.data);
       } catch (error) {
         console.error("Error fetching initial status. Make sure backend is running.", error);
@@ -23,7 +24,8 @@ function App() {
 
   // Setup WebSocket for realtime updates
   useEffect(() => {
-    const ws = new WebSocket('ws://localhost:8000/ws/traffic');
+    const host = window.location.hostname;
+    const ws = new WebSocket(`ws://${host}:8000/ws/traffic`);
     
     ws.onmessage = (event) => {
       const message = JSON.parse(event.data);
